@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Salim | Game Developer</title>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:       #0a0a0f;
+      --surface:  #12121a;
+      --border:   #1e1e2e;
+      --accent:   #7c3aed;
+      --glow:     #a855f7;
+      --pixel:    #22d3ee;
+      --text:     #e2e8f0;
+      --muted:    #64748b;
+      --font-display: 'Space Grotesk', sans-serif;
+      --font-mono:    'JetBrains Mono', monospace;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-display);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* ── GRID BACKGROUND ── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(124,58,237,0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(124,58,237,0.04) 1px, transparent 1px);
+      background-size: 40px 40px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 2rem;
+      background: rgba(10,10,15,0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      z-index: 100;
+    }
+
+    .nav-logo {
+      font-family: var(--font-mono);
+      font-size: 1.1rem;
+      color: var(--glow);
+      letter-spacing: 0.05em;
+    }
+
+    .nav-links { display: flex; gap: 2rem; }
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.9rem;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--text); }
+
+    /* ── SECTIONS ── */
+    section {
+      position: relative;
+      z-index: 1;
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 5rem 2rem;
+    }
+
+    /* ── HERO ── */
+    #hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding-top: 6rem;
+    }
+
+    .hero-tag {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: var(--pixel);
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      margin-bottom: 1.2rem;
+    }
+
+    .hero-tag::before {
+      content: '▶ ';
+      color: var(--accent);
+    }
+
+    h1 {
+      font-size: clamp(2.8rem, 7vw, 5rem);
+      font-weight: 700;
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+      margin-bottom: 1.5rem;
+    }
+
+    h1 .name {
+      display: block;
+      background: linear-gradient(135deg, var(--glow), var(--pixel));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-sub {
+      font-size: 1.1rem;
+      color: var(--muted);
+      max-width: 520px;
+      margin-bottom: 2.5rem;
+    }
+
+    .hero-cta {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 0.75rem 1.75rem;
+      border-radius: 6px;
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+      border: 1px solid var(--accent);
+    }
+    .btn-primary:hover {
+      background: var(--glow);
+      border-color: var(--glow);
+      box-shadow: 0 0 20px rgba(168,85,247,0.4);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-ghost:hover {
+      border-color: var(--glow);
+      color: var(--glow);
+    }
+
+    /* ── PIXEL SPRITE (signature element) ── */
+    .sprite-wrap {
+      margin: 3rem 0 1rem;
+    }
+
+    .pixel-sprite {
+      image-rendering: pixelated;
+      font-size: 0;
+      display: grid;
+      grid-template-columns: repeat(16, 12px);
+      grid-template-rows: repeat(16, 12px);
+      gap: 1px;
+    }
+
+    .px { width: 12px; height: 12px; border-radius: 1px; }
+    .t  { background: transparent; }
+    .p  { background: var(--glow); }       /* purple */
+    .c  { background: var(--pixel); }      /* cyan */
+    .d  { background: #4c1d95; }           /* dark purple */
+    .w  { background: #f8fafc; }           /* white */
+
+    /* ── SKILLS ── */
+    .section-label {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--accent);
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      margin-bottom: 0.75rem;
+    }
+
+    h2 {
+      font-size: 2rem;
+      font-weight: 700;
+      margin-bottom: 2.5rem;
+      letter-spacing: -0.01em;
+    }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 1rem;
+    }
+
+    .skill-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1.25rem;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+
+    .skill-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-3px);
+    }
+
+    .skill-icon { font-size: 1.5rem; margin-bottom: 0.5rem; }
+    .skill-name { font-weight: 600; font-size: 0.95rem; margin-bottom: 0.25rem; }
+    .skill-desc { font-size: 0.8rem; color: var(--muted); }
+
+    /* ── PROJECTS ── */
+    .projects-grid {
+      display: grid;
+      gap: 1.5rem;
+    }
+
+    .project-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.75rem;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 1rem;
+      align-start: start;
+      transition: border-color 0.25s, box-shadow 0.25s;
+    }
+
+    .project-card:hover {
+      border-color: var(--glow);
+      box-shadow: 0 0 30px rgba(168,85,247,0.1);
+    }
+
+    .project-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 0.4rem;
+      color: var(--text);
+    }
+
+    .project-desc {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-bottom: 1rem;
+      line-height: 1.5;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+
+    .tag {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      padding: 0.2rem 0.6rem;
+      border-radius: 4px;
+      border: 1px solid var(--border);
+      color: var(--pixel);
+    }
+
+    .project-links {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      align-items: flex-end;
+    }
+
+    .project-links a {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .project-links a:hover { color: var(--glow); }
+
+    /* ── CONTACT ── */
+    .contact-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 3rem 2rem;
+      text-align: center;
+    }
+
+    .contact-box p {
+      color: var(--muted);
+      margin-bottom: 2rem;
+      max-width: 400px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .contact-links {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      padding: 2rem;
+      border-top: 1px solid var(--border);
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    /* ── SCANLINE ANIMATION on hero ── */
+    @keyframes scanline {
+      0%   { transform: translateY(-100%); }
+      100% { transform: translateY(100vh); }
+    }
+
+    #hero::after {
+      content: '';
+      position: absolute;
+      left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, rgba(168,85,247,0.3), transparent);
+      animation: scanline 4s linear infinite;
+      pointer-events: none;
+    }
+
+    /* ── CURSOR BLINK ── */
+    @keyframes blink { 50% { opacity: 0; } }
+    .cursor {
+      display: inline-block;
+      width: 3px;
+      height: 1em;
+      background: var(--glow);
+      margin-left: 4px;
+      vertical-align: text-bottom;
+      animation: blink 1s step-end infinite;
+    }
+
+    @media (max-width: 600px) {
+      nav { padding: 1rem; }
+      .nav-links { gap: 1rem; }
+      .project-card { grid-template-columns: 1fr; }
+      .project-links { flex-direction: row; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <span class="nav-logo">salim.dev</span>
+    <div class="nav-links">
+      <a href="#skills">Skills</a>
+      <a href="#projects">Games</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section id="hero">
+    <p class="hero-tag">2D Game Developer</p>
+    <h1>
+      Building worlds<br/>
+      <span class="name">pixel by pixel</span>
+    </h1>
+    <p class="hero-sub">
+      I craft 2D games using C++/SFML and Lua/LÖVE2D —
+      from sprite animation systems to smooth gameplay loops.
+    </p>
+    <div class="hero-cta">
+      <a href="#projects" class="btn btn-primary">View Games</a>
+      <a href="#contact" class="btn btn-ghost">Get in touch</a>
+    </div>
+
+    <!-- PIXEL ART CHARACTER — signature element -->
+    <div class="sprite-wrap">
+      <div class="pixel-sprite" aria-hidden="true" id="sprite"></div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <p class="section-label">Arsenal</p>
+    <h2>What I build with</h2>
+    <div class="skills-grid">
+      <div class="skill-card">
+        <div class="skill-icon">⚡</div>
+        <div class="skill-name">C++ / SFML</div>
+        <div class="skill-desc">Sprite animation, mouse input, game loops, JSON-driven systems</div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon">🌙</div>
+        <div class="skill-name">Lua / LÖVE2D</div>
+        <div class="skill-desc">Tables, quads, delta-time animation, image loading</div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon">🎨</div>
+        <div class="skill-name">2D Art & Sprites</div>
+        <div class="skill-desc">Spritesheets, pixel art, frame-by-frame animation</div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon">🔧</div>
+        <div class="skill-name">Git & GitHub</div>
+        <div class="skill-desc">Version control, project hosting, collaboration</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects">
+    <p class="section-label">Games</p>
+    <h2>What I've built</h2>
+    <div class="projects-grid">
+
+      <div class="project-card">
+        <div>
+          <div class="project-title">🎮 2D Sprite Engine</div>
+          <div class="project-desc">
+            A frame animation system built in C++/SFML, loading animations from JSON config files.
+            Debugged off-by-one indexing for smooth sprite playback.
+          </div>
+          <div class="tags">
+            <span class="tag">C++</span>
+            <span class="tag">SFML</span>
+            <span class="tag">JSON</span>
+            <span class="tag">Animation</span>
+          </div>
+        </div>
+        <div class="project-links">
+          <a href="#">GitHub →</a>
+          <a href="#">Demo →</a>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div>
+          <div class="project-title">🌙 LÖVE2D Platformer</div>
+          <div class="project-desc">
+            A 2D game in Lua using LÖVE2D. Features spritesheet animation with quads,
+            delta-time movement, and Lua table-based entity system.
+          </div>
+          <div class="tags">
+            <span class="tag">Lua</span>
+            <span class="tag">LÖVE2D</span>
+            <span class="tag">Platformer</span>
+          </div>
+        </div>
+        <div class="project-links">
+          <a href="#">GitHub →</a>
+          <a href="#">Play →</a>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div>
+          <div class="project-title">✨ Your Next Game</div>
+          <div class="project-desc">
+            Currently in development. More coming soon...
+          </div>
+          <div class="tags">
+            <span class="tag">In Progress</span>
+          </div>
+        </div>
+        <div class="project-links">
+          <a href="#">Soon →</a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <p class="section-label">Connect</p>
+    <div class="contact-box">
+      <h2>Let's build something</h2>
+      <p>Whether it's collaboration, feedback, or just talking about game dev — I'm here.</p>
+      <div class="contact-links">
+        <a href="mailto:your@email.com" class="btn btn-primary">Email me</a>
+        <a href="https://github.com/yourusername" class="btn btn-ghost" target="_blank">GitHub</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <span>built with ♥ by salim</span>
+    &nbsp;·&nbsp;
+    <span>hosted on github pages</span>
+  </footer>
+
+  <script>
+    // ── PIXEL ART SPRITE ──
+    // 16×16 grid: t=transparent, p=purple, c=cyan, d=dark, w=white
+    const map = [
+      't','t','t','t','t','t','p','p','p','p','t','t','t','t','t','t',
+      't','t','t','t','p','p','d','d','d','d','p','p','t','t','t','t',
+      't','t','t','p','d','d','w','d','d','w','d','d','p','t','t','t',
+      't','t','t','p','d','d','d','d','d','d','d','d','p','t','t','t',
+      't','t','t','p','d','c','d','d','d','d','c','d','p','t','t','t',
+      't','t','t','p','d','d','d','d','d','d','d','d','p','t','t','t',
+      't','t','t','t','p','d','p','p','p','p','d','p','t','t','t','t',
+      't','t','t','t','p','p','t','t','t','t','p','p','t','t','t','t',
+      't','t','t','p','p','p','p','t','t','p','p','p','p','t','t','t',
+      't','t','p','p','c','p','p','p','p','p','p','c','p','p','t','t',
+      't','p','p','c','c','c','p','p','p','p','c','c','c','p','p','t',
+      't','p','p','c','t','c','p','t','t','p','c','t','c','p','p','t',
+      't','t','p','p','t','p','p','t','t','p','p','t','p','p','t','t',
+      't','t','t','p','t','t','p','t','t','p','t','t','p','t','t','t',
+      't','t','t','p','p','p','p','t','t','p','p','p','p','t','t','t',
+      't','t','t','t','t','t','t','t','t','t','t','t','t','t','t','t',
+    ];
+
+    const sprite = document.getElementById('sprite');
+    map.forEach(c => {
+      const div = document.createElement('div');
+      div.className = `px ${c}`;
+      sprite.appendChild(div);
+    });
+
+    // ── ANIMATE SPRITE on interval (eyes blink) ──
+    const eyeLeft  = 16*4 + 5;   // row 4, col 5
+    const eyeRight = 16*4 + 10;  // row 4, col 10
+    const pixels = sprite.querySelectorAll('.px');
+
+    setInterval(() => {
+      pixels[eyeLeft].style.background  = '#0a0a0f';
+      pixels[eyeRight].style.background = '#0a0a0f';
+      setTimeout(() => {
+        pixels[eyeLeft].style.background  = 'var(--pixel)';
+        pixels[eyeRight].style.background = 'var(--pixel)';
+      }, 150);
+    }, 3000);
+  </script>
+</body>
+</html>
